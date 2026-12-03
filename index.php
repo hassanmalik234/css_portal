@@ -31,6 +31,7 @@ session_start();
                     <a href="calculator.php">1,200-Mark Subject Planner</a>
                     <a href="#exam-structure">Exam Structure</a>
                     <a href="#rules-regulations">Rules & Regulations</a>
+                    <a href="#reading-resources">Recommended Reading</a>
                 </div>
             </div>
 
@@ -184,6 +185,39 @@ session_start();
                     <h4>Railways (Commercial & Transport)</h4>
                     <p class="desc">Manages the commercial operations of Pakistan Railways.</p>
                 </div>
+            </div>
+        </div>
+
+        <div class="info-box" id="reading-resources">
+            <h2>Essential Daily & Monthly Reading for CSS Aspirants</h2>
+            <p style="font-size: 0.9rem; color: #555; margin-bottom: 12px;">
+                Consistent reading builds vocabulary, analytical depth, and factual evidence for <strong>English Essay</strong>, <strong>Current Affairs</strong>, <strong>Pakistan Affairs</strong>, and <strong>International Relations</strong>:
+            </p>
+
+            <div class="grid">
+                <a href="https://www.dawn.com" target="_blank" rel="noopener noreferrer" class="card" style="display: block;">
+                    <h4>1. Dawn Newspaper (Daily)</h4>
+                    <p class="desc"><strong>Best for:</strong> Daily Editorials, Opinion columns, Pakistan Affairs, and English Essay vocabulary. Read the Opinion & Editorial pages every morning.</p>
+                    <p style="margin-top: 8px; font-size: 0.8rem; font-weight: bold; text-decoration: underline;">Visit dawn.com →</p>
+                </a>
+
+                <a href="https://www.jworldtimes.com" target="_blank" rel="noopener noreferrer" class="card" style="display: block;">
+                    <h4>2. Jahangir's World Times (Monthly)</h4>
+                    <p class="desc"><strong>Best for:</strong> Exam-focused monthly summaries, solved CSS past papers, national/international issues, and MPT/MCQ practice.</p>
+                    <p style="margin-top: 8px; font-size: 0.8rem; font-weight: bold; text-decoration: underline;">Visit jworldtimes.com →</p>
+                </a>
+
+                <a href="https://www.economist.com" target="_blank" rel="noopener noreferrer" class="card" style="display: block;">
+                    <h4>3. The Economist (Weekly)</h4>
+                    <p class="desc"><strong>Best for:</strong> Global economy, geopolitical shifts, South Asia coverage, and high-standard analytical English prose.</p>
+                    <p style="margin-top: 8px; font-size: 0.8rem; font-weight: bold; text-decoration: underline;">Visit economist.com →</p>
+                </a>
+
+                <a href="https://foreignpolicy.com" target="_blank" rel="noopener noreferrer" class="card" style="display: block;">
+                    <h4>4. Foreign Policy Magazine</h4>
+                    <p class="desc"><strong>Best for:</strong> International Relations (IR), diplomacy, South Asia Briefs, and strategic global security analysis.</p>
+                    <p style="margin-top: 8px; font-size: 0.8rem; font-weight: bold; text-decoration: underline;">Visit foreignpolicy.com →</p>
+                </a>
             </div>
         </div>
     </div>
