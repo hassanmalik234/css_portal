@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Academy for All - Home</title>
+    <!-- Links to your main FPSC green styling -->
+    <link rel="stylesheet" href="assets/style.css">
+    
+    <style>
+        /* Extra structural styling just for the Homepage */
+        .container-large { max-width: 900px; margin: 20px auto; padding: 0 20px; }
+        
+        .hero-section { text-align: center; padding: 50px 20px; background: #fff; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+        .hero-section h1 { color: #0d5c31; font-size: 2.2rem; text-transform: uppercase; margin-bottom: 10px; }
+        .hero-section p { font-size: 1.1rem; margin-bottom: 20px; color: #444; }
+        .hero-section .btn { width: auto; display: inline-block; margin: 5px; }
+        .btn-light { background-color: #fff; color: #0d5c31; border: 2px solid #0d5c31; }
+        .btn-light:hover { background-color: #f4f6f8; }
+        
+        .info-box { background: #fff; border-left: 5px solid #0d5c31; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .info-box h2 { color: #0d5c31; margin-bottom: 10px; font-size: 1.3rem; text-transform: uppercase; }
+        .info-box ul { margin-left: 20px; margin-top: 10px; color: #333; }
+        .info-box li { margin-bottom: 8px; }
+        
+        /* Grid for Groups of Services with Descriptions */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+        .card { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; text-align: left; border-radius: 4px; border-bottom: 3px solid #0d5c31; transition: 0.2s; cursor: pointer;}
+        .card h4 { color: #0d5c31; font-size: 1rem; margin-bottom: 8px; }
+        .card .desc { font-size: 0.85rem; color: #555; font-weight: normal; line-height: 1.4; }
+        
+        /* Hover Effects */
+        .card:hover { background: #0d5c31; transform: translateY(-3px); }
+        .card:hover h4, .card:hover .desc { color: #fff; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <a class="brand" href="index.html">CSS Academy for All</a>
+        <div class="links">
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Main Homepage Content -->
+    <div class="container-large">
+        
+        <!-- Hero Banner -->
+        <div class="hero-section">
+            <h1>CSS Academy for All</h1>
+            <p>Your complete, free portal for CSS notes, syllabus, and past papers.</p>
+            <a href="register.html" class="btn">Sign Up Free</a>
+            <a href="login.html" class="btn btn-light">Login</a>
+        </div>
+
+        <!-- What is CSS? -->
+        <div class="info-box">
+            <h2>What is the CSS Exam?</h2>
+            <p>The <strong>Central Superior Services (CSS)</strong> exam is a highly competitive examination in Pakistan. In simple words, it is the test you must pass to become a top-level government officer (bureaucrat) and serve the nation in various administrative roles.</p>
+        </div>
+
+        <!-- Who conducts it? -->
+        <div class="info-box">
+            <h2>Who conducts it?</h2>
+            <p>The exam is officially conducted by the <strong>Federal Public Service Commission (FPSC)</strong>. They handle the syllabus, testing, and interviews.</p>
+        </div>
+
+        <!-- Exam Structure -->
+        <div class="info-box">
+            <h2>Short Exam Structure</h2>
+            <ul>
+                <li><strong>Compulsory Subjects:</strong> 6 subjects (600 marks total) that every candidate must take.</li>
+                <li><strong>Optional Subjects:</strong> Candidates choose subjects from specific groups (600 marks total).</li>
+                <li><strong>Interview & Psychological Test:</strong> Candidates who pass the written exam go through a psychological assessment and a final interview.</li>
+            </ul>
+        </div>
+
+        <!-- Groups of Services (Cards with Descriptions) -->
+        <div class="info-box">
+            <h2>Groups of Services</h2>
+            <p style="font-size: 0.9rem; color: #666; margin-bottom: 10px;">
+                <em>Note: Please verify this official list on <strong>fpsc.gov.pk</strong> as rules and group availability may change.</em>
+            </p>
+            
+            <div class="grid">
+                <div class="card">
+                    <h4>Pakistan Administrative Service (PAS)</h4>
+                    <p class="desc">Leads top administrative, policy-making, and bureaucratic duties across federal and provincial governments.</p>
+                </div>
+                <div class="card">
+                    <h4>Police Service of Pakistan (PSP)</h4>
+                    <p class="desc">Maintains law and order, enforces criminal justice, and commands the regional police forces.</p>
+                </div>
+                <div class="card">
+                    <h4>Foreign Service of Pakistan (FSP)</h4>
+                    <p class="desc">Represents Pakistan diplomatically in embassies, missions, and international organizations abroad.</p>
+                </div>
+                <div class="card">
+                    <h4>Inland Revenue Service (IRS)</h4>
+                    <p class="desc">Manages federal taxes, including the collection of income tax, sales tax, and federal excise duty.</p>
+                </div>
+                <div class="card">
+                    <h4>Pakistan Customs Service (PCS)</h4>
+                    <p class="desc">Controls national borders, manages import/export tariffs, and prevents smuggling operations.</p>
+                </div>
+                <div class="card">
+                    <h4>Commerce & Trade Group (CTG)</h4>
+                    <p class="desc">Promotes international trade, manages exports, and conducts commercial diplomacy globally.</p>
+                </div>
+                <div class="card">
+                    <h4>Information Group (IG)</h4>
+                    <p class="desc">Manages government public relations, media broadcasting, and press information departments.</p>
+                </div>
+                <div class="card">
+                    <h4>Office Management Group (OMG)</h4>
+                    <p class="desc">Handles the day-to-day operations, public correspondence, and functioning of federal ministries.</p>
+                </div>
+                <div class="card">
+                    <h4>Pakistan Audit & Accounts (PAAS)</h4>
+                    <p class="desc">Ensures financial transparency by auditing government expenditures and managing public accounts.</p>
+                </div>
+                <div class="card">
+                    <h4>Military Lands & Cantonments (MLCG)</h4>
+                    <p class="desc">Administers cantonment boards, infrastructure, and manages designated military lands.</p>
+                </div>
+                <div class="card">
+                    <h4>Postal Group (PG)</h4>
+                    <p class="desc">Operates the national postal system, courier services, and federal logistics networks.</p>
+                </div>
+                <div class="card">
+                    <h4>Railways (Commercial & Transport)</h4>
+                    <p class="desc">Manages the commercial operations, passenger transport, and freight network of Pakistan Railways.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

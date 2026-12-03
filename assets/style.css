@@ -1,0 +1,154 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background-color: #f4f6f8; color: #333; line-height: 1.6; }
+a { text-decoration: none; }
+
+/* Top Header (Like FPSC flag area) */
+.top-header { background-color: #f4f6f8; text-align: center; padding: 20px; border-bottom: 2px solid #0d5c31; }
+.top-header h2 { color: #0d5c31; letter-spacing: 1px; }
+
+/* FPSC Style Dark Green Navbar */
+.navbar { background-color: #0d5c31; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+.brand { color: #ffffff; font-size: 1.5rem; font-weight: bold; padding: 15px 0; }
+.links { display: flex; align-items: center; }
+.links > a { color: #ffffff; padding: 15px 20px; font-weight: bold; font-size: 15px; }
+.links > a:hover { background-color: #094223; }
+
+/* Dropdown Menu Setup */
+.dropdown { position: relative; display: inline-block; }
+.dropbtn { background-color: transparent; color: white; padding: 15px 20px; font-size: 15px; font-weight: bold; border: none; cursor: pointer; font-family: Arial, sans-serif; }
+.dropdown:hover .dropbtn { background-color: #094223; }
+.dropdown-content { display: none; position: absolute; background-color: #ffffff; min-width: 200px; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); z-index: 1; border-top: 3px solid #0d5c31; }
+.dropdown-content a { color: #333; padding: 12px 16px; display: block; border-bottom: 1px solid #eee; }
+.dropdown-content a:hover { background-color: #f1f1f1; color: #0d5c31; }
+.dropdown:hover .dropdown-content { display: block; }
+
+/* Latest News Ticker */
+.latest-news { display: flex; background-color: #fff; border-bottom: 1px solid #ccc; border-top: 1px solid #ccc; margin-bottom: 20px; align-items: center; font-size: 0.9rem; }
+.news-label { background-color: #0d5c31; color: white; font-weight: bold; padding: 10px 20px; white-space: nowrap; }
+.news-ticker { padding: 10px; width: 100%; color: #333; }
+.badge { background-color: red; color: white; font-size: 0.7rem; padding: 2px 5px; border-radius: 3px; margin-left: 5px; font-weight: bold; }
+
+/* Centered Container */
+.container-large { max-width: 900px; margin: 0 auto; padding: 0 20px 40px 20px; }
+
+/* Homepage Specific Styling */
+.hero-section { text-align: center; padding: 50px 20px; background: #fff; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
+.hero-section h1 { color: #0d5c31; font-size: 2.2rem; text-transform: uppercase; margin-bottom: 10px; }
+.hero-section p { font-size: 1.1rem; margin-bottom: 20px; color: #444; }
+.btn { background-color: #0d5c31; color: #fff; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; font-weight: bold; display: inline-block; }
+.btn:hover { background-color: #094223; }
+.btn-light { background-color: #fff; color: #0d5c31; border: 2px solid #0d5c31; }
+.btn-light:hover { background-color: #f4f6f8; }
+
+.info-box { background: #fff; border-left: 5px solid #0d5c31; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.info-box h2 { color: #0d5c31; margin-bottom: 10px; font-size: 1.3rem; text-transform: uppercase; }
+.info-box ul { margin-left: 20px; margin-top: 10px; color: #333; }
+.info-box li { margin-bottom: 8px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
+.card { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; text-align: left; border-radius: 4px; border-bottom: 3px solid #0d5c31; transition: 0.2s; cursor: pointer;}
+.card h4 { color: #0d5c31; font-size: 1rem; margin-bottom: 8px; }
+.card .desc { font-size: 0.85rem; color: #555; font-weight: normal; line-height: 1.4; }
+.card:hover { background: #0d5c31; transform: translateY(-3px); }
+.card:hover h4, .card:hover .desc { color: #fff; }
+
+/* =========================================================
+   ADDED: Form Styling (Login, Register & Admin Upload)
+   ========================================================= */
+.form-box {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 5px;
+    border: 1px solid #d5dce2;
+    border-top: 4px solid #0d5c31;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-box h2 {
+    color: #0d5c31;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    text-transform: uppercase;
+}
+
+.form-box label {
+    display: block;
+    font-weight: bold;
+    color: #333;
+    margin-top: 14px;
+    margin-bottom: 5px;
+    font-size: 0.92rem;
+}
+
+.form-box input[type="text"],
+.form-box input[type="email"],
+.form-box input[type="password"],
+.form-box input[type="file"],
+.form-box select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background-color: #fafafa;
+}
+
+.form-box input:focus,
+.form-box select:focus {
+    outline: none;
+    border-color: #0d5c31;
+    background-color: #fff;
+}
+
+.form-box .btn {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.form-footer a {
+    color: #0d5c31;
+    font-weight: bold;
+}
+
+/* FPSC Styled Tables & Footer */
+.fpsc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 0.92rem;
+}
+
+.fpsc-table th {
+    background-color: #0d5c31;
+    color: #fff;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid #094223;
+}
+
+.fpsc-table td {
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+}
+
+.fpsc-table tr:nth-child(even) {
+    background-color: #f9fbf9;
+}
+
+.footer {
+    background-color: #0d5c31;
+    color: #fff;
+    text-align: center;
+    padding: 18px;
+    font-size: 0.88rem;
+    margin-top: 30px;
+}
