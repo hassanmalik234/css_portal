@@ -1,62 +1,398 @@
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: Arial, sans-serif; background-color: #f4f6f8; color: #333; line-height: 1.6; }
-a { text-decoration: none; }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #333;
+    line-height: 1.6;
+    position: relative;
+}
+
+/* Subtle Pakistani Flag Background Watermark */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.06;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: 62% auto;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='600' fill='%2301411C'/%3E%3Crect width='225' height='600' fill='%23FFFFFF'/%3E%3Ccircle cx='562.5' cy='300' r='180' fill='%23FFFFFF'/%3E%3Ccircle cx='612' cy='255' r='165' fill='%2301411C'/%3E%3Cpolygon points='665,175 680,222 730,222 690,250 705,297 665,268 625,297 640,250 600,222 650,222' fill='%23FFFFFF'/%3E%3C/svg%3E");
+}
+
+a {
+    text-decoration: none;
+}
 
 /* Top Header (Like FPSC flag area) */
-.top-header { background-color: #f4f6f8; text-align: center; padding: 20px; border-bottom: 2px solid #0d5c31; }
-.top-header h2 { color: #0d5c31; letter-spacing: 1px; }
+.top-header {
+    background-color: rgba(244, 246, 248, 0.92);
+    text-align: center;
+    padding: 20px;
+    border-bottom: 2px solid #0d5c31;
+}
+.top-header h2 {
+    color: #0d5c31;
+    letter-spacing: 1px;
+}
+
+/* FPSC-Inspired Panoramic Banner (PAS Campus | Pakistani Flag | PSP Campus) */
+.top-header.fpsc-banner {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: #f4f7f5;
+    border-top: 4px solid #094223;
+    border-bottom: 3px solid #0d5c31;
+}
+.banner-content {
+    position: relative;
+    z-index: 2;
+    padding: 10px 16px 8px 16px;
+    text-align: center;
+    background: linear-gradient(180deg, #eef6f1 0%, #f8fbf9 100%);
+    border-bottom: 1px solid #cfe0d5;
+}
+.top-header.fpsc-banner .banner-content h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #094223;
+    letter-spacing: 1.5px;
+    margin: 0 0 2px 0;
+    line-height: 1.2;
+}
+.top-header.fpsc-banner .banner-content p {
+    font-size: 0.92rem;
+    color: #2d4a39;
+    margin: 0;
+    line-height: 1.3;
+}
+.banner-strip {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 150px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #e9f2ec;
+    pointer-events: none;
+}
+.banner-strip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(244, 249, 246, 0.18) 0%, rgba(255, 255, 255, 0.10) 50%, rgba(13, 92, 49, 0.12) 100%);
+}
+.banner-panel {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+}
+.banner-left {
+    flex: 1.15;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0) 100%);
+}
+.banner-center {
+    flex: 0.90;
+    z-index: 1;
+    margin: 0 -18px;
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, rgba(0, 0, 0, 0) 100%);
+}
+.banner-right {
+    flex: 1.15;
+    z-index: 0;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0) 100%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 82%, rgba(0, 0, 0, 0) 100%);
+}
+.banner-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.banner-left img {
+    object-position: center 55%;
+    opacity: 0.88;
+    filter: brightness(1.08) contrast(0.96) saturate(0.88);
+}
+.banner-center img {
+    object-position: center 22%;
+    opacity: 0.92;
+    filter: brightness(1.04) contrast(0.98) saturate(0.95);
+}
+.banner-right img {
+    object-position: center 60%;
+    opacity: 0.88;
+    filter: brightness(1.08) contrast(0.96) saturate(0.88);
+}
+@media (max-width: 720px) {
+    .banner-content {
+        padding: 8px 10px 6px;
+    }
+    .top-header.fpsc-banner .banner-content h2 {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+    }
+    .top-header.fpsc-banner .banner-content p {
+        font-size: 0.82rem;
+    }
+    .banner-strip {
+        height: 105px;
+    }
+}
 
 /* FPSC Style Dark Green Navbar */
-.navbar { background-color: #0d5c31; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-.brand { color: #ffffff; font-size: 1.5rem; font-weight: bold; padding: 15px 0; }
-.links { display: flex; align-items: center; }
-.links > a { color: #ffffff; padding: 15px 20px; font-weight: bold; font-size: 15px; }
-.links > a:hover { background-color: #094223; }
+.navbar {
+    background-color: #0d5c31;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+.brand {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 15px 0;
+}
+.links {
+    display: flex;
+    align-items: center;
+}
+.links > a {
+    color: #ffffff;
+    padding: 15px 20px;
+    font-weight: bold;
+    font-size: 15px;
+}
+.links > a:hover,
+.links > a.active {
+    background-color: #094223;
+}
 
 /* Dropdown Menu Setup */
-.dropdown { position: relative; display: inline-block; }
-.dropbtn { background-color: transparent; color: white; padding: 15px 20px; font-size: 15px; font-weight: bold; border: none; cursor: pointer; font-family: Arial, sans-serif; }
-.dropdown:hover .dropbtn { background-color: #094223; }
-.dropdown-content { display: none; position: absolute; background-color: #ffffff; min-width: 200px; box-shadow: 0px 8px 16px rgba(0,0,0,0.2); z-index: 1; border-top: 3px solid #0d5c31; }
-.dropdown-content a { color: #333; padding: 12px 16px; display: block; border-bottom: 1px solid #eee; }
-.dropdown-content a:hover { background-color: #f1f1f1; color: #0d5c31; }
-.dropdown:hover .dropdown-content { display: block; }
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+.dropbtn {
+    background-color: transparent;
+    color: white;
+    padding: 15px 20px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+}
+.dropdown:hover .dropbtn {
+    background-color: #094223;
+}
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 210px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    z-index: 100;
+    border-top: 3px solid #0d5c31;
+}
+.dropdown-content a {
+    color: #333;
+    padding: 12px 16px;
+    display: block;
+    border-bottom: 1px solid #eee;
+}
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+    color: #0d5c31;
+}
+.dropdown:hover .dropdown-content {
+    display: block;
+}
 
 /* Latest News Ticker */
-.latest-news { display: flex; background-color: #fff; border-bottom: 1px solid #ccc; border-top: 1px solid #ccc; margin-bottom: 20px; align-items: center; font-size: 0.9rem; }
-.news-label { background-color: #0d5c31; color: white; font-weight: bold; padding: 10px 20px; white-space: nowrap; }
-.news-ticker { padding: 10px; width: 100%; color: #333; }
-.badge { background-color: red; color: white; font-size: 0.7rem; padding: 2px 5px; border-radius: 3px; margin-left: 5px; font-weight: bold; }
+.latest-news {
+    display: flex;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid #ccc;
+    border-top: 1px solid #ccc;
+    margin-bottom: 20px;
+    align-items: center;
+    font-size: 0.9rem;
+}
+.news-label {
+    background-color: #0d5c31;
+    color: white;
+    font-weight: bold;
+    padding: 10px 20px;
+    white-space: nowrap;
+}
+.news-ticker {
+    padding: 10px;
+    width: 100%;
+    color: #333;
+}
+.news-ticker .news-link {
+    color: #0d5c31;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+.news-ticker .news-link:hover {
+    color: #083d20;
+    text-decoration: underline;
+}
+.news-sep {
+    color: #9aa5b1;
+    margin: 0 18px;
+    font-weight: normal;
+}
+.badge {
+    background-color: red;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 5px;
+    border-radius: 3px;
+    margin-left: 5px;
+    font-weight: bold;
+}
 
 /* Centered Container */
-.container-large { max-width: 900px; margin: 0 auto; padding: 0 20px 40px 20px; }
+.container-large {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px 40px 20px;
+}
 
 /* Homepage Specific Styling */
-.hero-section { text-align: center; padding: 50px 20px; background: #fff; margin-bottom: 20px; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.05); }
-.hero-section h1 { color: #0d5c31; font-size: 2.2rem; text-transform: uppercase; margin-bottom: 10px; }
-.hero-section p { font-size: 1.1rem; margin-bottom: 20px; color: #444; }
-.btn { background-color: #0d5c31; color: #fff; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 1rem; font-weight: bold; display: inline-block; }
-.btn:hover { background-color: #094223; }
-.btn-light { background-color: #fff; color: #0d5c31; border: 2px solid #0d5c31; }
-.btn-light:hover { background-color: #f4f6f8; }
+.hero-section {
+    text-align: center;
+    padding: 50px 20px;
+    background: rgba(255, 255, 255, 0.94);
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+.hero-section h1 {
+    color: #0d5c31;
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+.hero-section p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    color: #444;
+}
+.btn {
+    background-color: #0d5c31;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    display: inline-block;
+}
+.btn:hover {
+    background-color: #094223;
+}
+.btn-light {
+    background-color: #fff;
+    color: #0d5c31;
+    border: 2px solid #0d5c31;
+}
+.btn-light:hover {
+    background-color: #f4f6f8;
+}
 
-.info-box { background: #fff; border-left: 5px solid #0d5c31; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-.info-box h2 { color: #0d5c31; margin-bottom: 10px; font-size: 1.3rem; text-transform: uppercase; }
-.info-box ul { margin-left: 20px; margin-top: 10px; color: #333; }
-.info-box li { margin-bottom: 8px; }
+.info-box {
+    background: rgba(255, 255, 255, 0.94);
+    border-left: 5px solid #0d5c31;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.info-box h2 {
+    color: #0d5c31;
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+}
+.info-box ul {
+    margin-left: 20px;
+    margin-top: 10px;
+    color: #333;
+}
+.info-box li {
+    margin-bottom: 8px;
+}
 
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px; }
-.card { background: #f9f9f9; border: 1px solid #ddd; padding: 15px; text-align: left; border-radius: 4px; border-bottom: 3px solid #0d5c31; transition: 0.2s; cursor: pointer;}
-.card h4 { color: #0d5c31; font-size: 1rem; margin-bottom: 8px; }
-.card .desc { font-size: 0.85rem; color: #555; font-weight: normal; line-height: 1.4; }
-.card:hover { background: #0d5c31; transform: translateY(-3px); }
-.card:hover h4, .card:hover .desc { color: #fff; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+.card {
+    background: rgba(249, 249, 249, 0.95);
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: left;
+    border-radius: 4px;
+    border-bottom: 3px solid #0d5c31;
+    transition: 0.2s;
+    cursor: pointer;
+}
+.card h4 {
+    color: #0d5c31;
+    font-size: 1rem;
+    margin-bottom: 8px;
+}
+.card .desc {
+    font-size: 0.85rem;
+    color: #555;
+    font-weight: normal;
+    line-height: 1.4;
+}
+.card:hover {
+    background: #0d5c31;
+    transform: translateY(-3px);
+}
+.card:hover h4,
+.card:hover .desc {
+    color: #fff;
+}
 
 /* =========================================================
    ADDED: Form Styling (Login, Register & Admin Upload)
    ========================================================= */
 .form-box {
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.96);
     padding: 30px;
     border-radius: 5px;
     border: 1px solid #d5dce2;

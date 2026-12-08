@@ -1,5 +1,6 @@
 <?php
 session_start();
+$is_logged_in = isset($_SESSION['user_id']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -7,14 +8,27 @@ session_start();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSS Academy for All - Home</title>
-    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
 
-    <!-- Mock FPSC Top Header -->
-    <div class="top-header">
-        <h2>CSS ACADEMY FOR ALL</h2>
-        <p>Your complete, free portal for CSS notes, syllabus, and past papers.</p>
+    <!-- FPSC-Inspired Institutional Header Banner -->
+    <div class="top-header fpsc-banner">
+        <div class="banner-content">
+            <h2>CSS ACADEMY FOR ALL</h2>
+            <p>Your complete, free portal for CSS notes, syllabus, and past papers.</p>
+        </div>
+        <div class="banner-strip" aria-hidden="true">
+            <div class="banner-panel banner-left">
+                <img src="assets/pas-campus.jpg" alt="">
+            </div>
+            <div class="banner-panel banner-center">
+                <img src="assets/pk-flag.jpg" alt="">
+            </div>
+            <div class="banner-panel banner-right">
+                <img src="assets/psp-campus.jpg" alt="">
+            </div>
+        </div>
     </div>
 
     <!-- Navigation Bar with Dropdown -->
@@ -22,16 +36,25 @@ session_start();
         <a class="brand" href="index.php">Home</a>
         
         <div class="links">
-            <!-- Dropdown Menu with Working Links -->
+            <!-- Dropdown Menu with Auth-Protected Links -->
             <div class="dropdown">
                 <button class="dropbtn">CSS Exam Details ▼</button>
                 <div class="dropdown-content">
-                    <a href="subjects.php">Syllabus & Notes</a>
-                    <a href="subjects.php">Past Papers (2026)</a>
-                    <a href="calculator.php">1,200-Mark Subject Planner</a>
-                    <a href="#exam-structure">Exam Structure</a>
-                    <a href="#rules-regulations">Rules & Regulations</a>
-                    <a href="#reading-resources">Recommended Reading</a>
+                    <?php if ($is_logged_in): ?>
+                        <a href="subjects.php">Syllabus &amp; Notes</a>
+                        <a href="subjects.php">Past Papers (2026)</a>
+                        <a href="calculator.php">1,200-Mark Subject Planner</a>
+                        <a href="#exam-structure">Exam Structure</a>
+                        <a href="#rules-regulations">Rules &amp; Regulations</a>
+                        <a href="#reading-resources">Recommended Reading</a>
+                    <?php else: ?>
+                        <a href="login.php?auth_required=1&amp;next=subjects.php">Syllabus &amp; Notes 🔒</a>
+                        <a href="login.php?auth_required=1&amp;next=subjects.php">Past Papers (2026) 🔒</a>
+                        <a href="login.php?auth_required=1&amp;next=calculator.php">1,200-Mark Subject Planner 🔒</a>
+                        <a href="login.php?auth_required=1&amp;next=exam-structure">Exam Structure 🔒</a>
+                        <a href="login.php?auth_required=1&amp;next=rules-regulations">Rules &amp; Regulations 🔒</a>
+                        <a href="login.php?auth_required=1&amp;next=reading-resources">Recommended Reading 🔒</a>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -54,9 +77,17 @@ session_start();
     <div class="latest-news">
         <div class="news-label">LATEST NEWS >></div>
         <marquee class="news-ticker" behavior="scroll" direction="left" onmouseover="this.stop();" onmouseout="this.start();">
-            CSS-2026 Compulsory Past Papers Available (English, GSA, Current Affairs, Pakistan Affairs, Islamiat) <span class="badge">New</span> &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 
-            Online Admission Certificates for CSS Competitive Examination <span class="badge">New</span> &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
-            Tentative Program For Psychological Assessment And Viva Voce
+            <a class="news-link" href="<?php echo $is_logged_in ? 'subjects.php' : 'login.php?auth_required=1&amp;next=subjects.php'; ?>">
+                CSS-2026 Compulsory Past Papers Available (English, GSA, Current Affairs, Pakistan Affairs, Islamiat)
+            </a> <span class="badge">New</span>
+            <span class="news-sep">|</span>
+            <a class="news-link" href="https://cp.fpsc.gov.pk" target="_blank" rel="noopener noreferrer" title="Open Official FPSC Candidate Portal">
+                Online Admission Certificates for CSS Competitive Examination
+            </a> <span class="badge">New</span>
+            <span class="news-sep">|</span>
+            <a class="news-link" href="https://www.fpsc.gov.pk/PAVV/24" target="_blank" rel="noopener noreferrer" title="Open Official FPSC Viva Voce &amp; Psychological Assessment Schedule">
+                Tentative Program For Psychological Assessment And Viva Voce
+            </a>
         </marquee>
     </div>
 
@@ -80,6 +111,7 @@ session_start();
             <p>The <strong>Central Superior Services (CSS)</strong> exam is a highly competitive examination in Pakistan conducted by the <strong>Federal Public Service Commission (FPSC)</strong> for recruitment to <strong>BS-17</strong> posts across federal ministries and departments.</p>
         </div>
 
+        <?php if ($is_logged_in): ?>
         <div class="info-box" id="exam-structure">
             <h2>CSS Examination Structure (1,500 Marks)</h2>
             <table class="fpsc-table">
@@ -220,6 +252,16 @@ session_start();
                 </a>
             </div>
         </div>
+        <?php else: ?>
+        <div class="info-box" style="text-align: center; padding: 30px 22px;">
+            <h2>Protected Content — Sign In Required</h2>
+            <p style="color: #444; max-width: 680px; margin: 10px auto 18px auto;">
+                All detailed CSS preparation resources—including the <strong>1,500-Mark Exam Structure</strong>, <strong>FPSC Rules &amp; Eligibility Criteria</strong>, <strong>12 Occupational Service Groups</strong>, <strong>1,200-Mark Subject Planner</strong>, <strong>Syllabus &amp; CSS-2026 Past Papers</strong>, and <strong>Recommended Reading</strong>—are protected for registered members.
+            </p>
+            <a href="register.php" class="btn">Sign Up Free</a>
+            <a href="login.php?auth_required=1" class="btn btn-light">Candidate Login</a>
+        </div>
+        <?php endif; ?>
     </div>
 
     <div class="footer">

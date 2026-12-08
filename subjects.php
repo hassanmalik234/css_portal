@@ -4,7 +4,7 @@ require 'includes/db.php';
 
 // Protect page: require candidate login
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php");
+    header("Location: login.php?auth_required=1&next=subjects.php");
     exit;
 }
 
@@ -244,6 +244,7 @@ while ($row =$result->fetch_assoc()) {
     <nav class="navbar">
         <a class="brand" href="index.php">Home</a>
         <div class="links">
+            <a href="calculator.php">Subject Planner</a>
             <a class="active" href="subjects.php">Subjects & Resources</a>
             
             <?php if (isset($_SESSION['role']) &&$_SESSION['role'] === 'admin'): ?>

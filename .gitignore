@@ -1,0 +1,8 @@
+~$*.docx
+~$*.pptx
+.env
+.env.*
+*.pem
+*.key
+Thumbs.db
+.DS_Store

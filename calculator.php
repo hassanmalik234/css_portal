@@ -1,5 +1,11 @@
 <?php
 session_start();
+
+// Protect page: require candidate login
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php?auth_required=1&next=calculator.php");
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -156,16 +162,11 @@ session_start();
         <div class="links">
             <a href="index.php">Exam Guide</a>
             <a class="active" href="calculator.php">Subject Planner</a>
-            <?php if (isset($_SESSION['user_id'])): ?>
-                <a href="subjects.php">Study Resources</a>
-                <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
-                    <a href="admin.php">Admin Panel</a>
-                <?php endif; ?>
-                <a href="logout.php">Logout</a>
-            <?php else: ?>
-                <a href="login.php">Login</a>
-                <a href="register.php">Sign Up Free</a>
+            <a href="subjects.php">Study Resources</a>
+            <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+                <a href="admin.php">Admin Panel</a>
             <?php endif; ?>
+            <a href="logout.php">Logout (<?php echo htmlspecialchars($_SESSION['username']); ?>)</a>
         </div>
     </nav>
 

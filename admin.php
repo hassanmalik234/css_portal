@@ -2,8 +2,12 @@
 session_start();
 require 'includes/db.php';
 
-// Strict Admin Access Check
-if (!isset($_SESSION['user_id']) || !isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
+// Strict Auth & Admin Access Check
+if (!isset($_SESSION['user_id'])) {
+    header("Location: login.php?auth_required=1");
+    exit;
+}
+if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     header("Location: subjects.php");
     exit;
 }
