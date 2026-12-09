@@ -24,6 +24,9 @@ $error = "";
 $auth_notice = (isset($_GET['auth_required']) && $_SERVER["REQUEST_METHOD"] !== "POST")
     ? "Sign in or create a free account to access CSS Exam Details, Subject Planner, and Study Resources."
     : "";
+$reset_notice = (isset($_GET['reset_success']) && $_SERVER["REQUEST_METHOD"] !== "POST")
+    ? "Password updated successfully! Please log in with your new password."
+    : "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = trim($_POST['email']);
@@ -99,6 +102,29 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             font-size: 0.88rem;
             font-weight: bold;
         }
+        .alert-success {
+            background-color: #e6f4ea;
+            color: #0d5c31;
+            border: 1px solid #0d5c31;
+            border-left: 4px solid #0d5c31;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .forgot-row {
+            text-align: right;
+            margin-top: 8px;
+        }
+        .forgot-row a {
+            color: #0d5c31;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        .forgot-row a:hover {
+            text-decoration: underline;
+        }
         .password-wrap {
             position: relative;
         }
@@ -150,6 +176,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             <?php if ($error != ""): ?>
                 <div class="alert-error"><?php echo htmlspecialchars($error); ?></div>
+            <?php elseif ($reset_notice != ""): ?>
+                <div class="alert-success"><?php echo htmlspecialchars($reset_notice); ?></div>
             <?php elseif ($auth_notice != ""): ?>
                 <div class="alert-info"><?php echo htmlspecialchars($auth_notice); ?></div>
             <?php endif; ?>
@@ -171,6 +199,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                            title="Password must be at least 6 characters with no spaces."
                            placeholder="Enter your password">
                     <button type="button" class="toggle-pass" onclick="togglePassword('password', this)">Show</button>
+                </div>
+
+                <div class="forgot-row">
+                    <a href="forgot_password.php">Forgot Password?</a>
                 </div>
 
                 <button type="submit" class="btn">Login to Portal</button>
