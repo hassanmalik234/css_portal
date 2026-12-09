@@ -36,44 +36,63 @@ function smtp_expect($fp, array $expected_codes): array {
         }
     }
     $code = (int)substr($response, 0, 3);
-    return [in_array($code, $expected_codes, true), $response];
+    return [in_array($code, $expected_codes, true), trim($response)];
 }
 
 /**
- * Sends a 6-digit password reset code via configured SMTP (SSL/STARTTLS) or falls back to local demo mode.
+ * Sends a 6-digit password reset verification email via configured SMTP (SSL, STARTTLS, or plain local SMTP).
+ * Fails closed if SMTP is not configured or delivery fails — never leaks the code to the browser.
  */
 function send_reset_code_email(string $to_email, string $username, string $code): array {
     $config_file = __DIR__ . '/includes/smtp_config.php';
     if (!file_exists($config_file)) {
-        return ['sent' => false, 'mode' => 'demo', 'error' => ''];
+        return [
+            'sent'  => false,
+            'error' => 'Email service is not configured yet. Please configure includes/smtp_config.php with your Gmail App Password.',
+        ];
     }
 
     $cfg = include $config_file;
+    $raw_pass = is_array($cfg) ? (string)($cfg['password'] ?? '') : '';
+    $clean_pass = preg_replace('/\s+/', '', $raw_pass);
+    $placeholders = ['PASTE_YOUR_16_CHAR_GMAIL_APP_PASSWORD_HERE', 'your-16-char-app-password'];
+
     if (
         !is_array($cfg) ||
         empty($cfg['enabled']) ||
         empty($cfg['host']) ||
         empty($cfg['username']) ||
-        empty($cfg['password'])
+        empty($clean_pass) ||
+        in_array($raw_pass, $placeholders, true)
     ) {
-        return ['sent' => false, 'mode' => 'demo', 'error' => ''];
+        return [
+            'sent'  => false,
+            'error' => 'Email delivery is not enabled. Set your Gmail App Password and \'enabled\' => true in includes/smtp_config.php.',
+        ];
     }
 
     $host = (string)$cfg['host'];
     $port = (int)($cfg['port'] ?? 587);
     $enc  = strtolower((string)($cfg['encryption'] ?? 'tls'));
     $user = (string)$cfg['username'];
-    $pass = (string)$cfg['password'];
+    $pass = $clean_pass;
     $from_email = (string)($cfg['from_email'] ?? $user);
     $from_name  = (string)($cfg['from_name'] ?? 'CSS Academy for All');
 
+    $ssl_opts = ['verify_peer' => true, 'verify_peer_name' => true];
+    $ca_bundle = 'C:/xampp/apache/bin/curl-ca-bundle.crt';
+    if (file_exists($ca_bundle)) {
+        $ssl_opts['cafile'] = $ca_bundle;
+    }
+    $ctx = stream_context_create(['ssl' => $ssl_opts]);
+
     $transport = ($enc === 'ssl') ? "ssl://{$host}:{$port}" : "tcp://{$host}:{$port}";
-    $fp = @stream_socket_client($transport, $errno, $errstr, 12);
+    $fp = @stream_socket_client($transport, $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $ctx);
     if (!$fp) {
-        return ['sent' => false, 'mode' => 'smtp_error', 'error' => "SMTP connection failed: {$errstr}"];
+        return ['sent' => false, 'error' => "Could not connect to mail server ({$host}:{$port}): {$errstr}"];
     }
 
-    stream_set_timeout($fp, 12);
+    stream_set_timeout($fp, 15);
 
     try {
         [$ok, $resp] = smtp_expect($fp, [220]);
@@ -106,7 +125,7 @@ function send_reset_code_email(string $to_email, string $username, string $code)
         fwrite($fp, "AUTH LOGIN\r\n");
         [$ok, $resp] = smtp_expect($fp, [334]);
         if (!$ok) {
-            throw new RuntimeException("AUTH LOGIN failed: {$resp}");
+            throw new RuntimeException("AUTH LOGIN rejected: {$resp}");
         }
 
         fwrite($fp, base64_encode($user) . "\r\n");
@@ -118,7 +137,7 @@ function send_reset_code_email(string $to_email, string $username, string $code)
         fwrite($fp, base64_encode($pass) . "\r\n");
         [$ok, $resp] = smtp_expect($fp, [235]);
         if (!$ok) {
-            throw new RuntimeException("SMTP authentication failed: {$resp}");
+            throw new RuntimeException("SMTP authentication failed. Check your Gmail App Password.");
         }
 
         fwrite($fp, "MAIL FROM:<{$from_email}>\r\n");
@@ -140,23 +159,30 @@ function send_reset_code_email(string $to_email, string $username, string $code)
         }
 
         $safe_name = str_replace(["\r", "\n"], '', $from_name);
-        $safe_user = str_replace(["\r", "\n"], '', $username);
+        $safe_user = htmlspecialchars(str_replace(["\r", "\n"], '', $username), ENT_QUOTES, 'UTF-8');
+        $safe_code = htmlspecialchars($code, ENT_QUOTES, 'UTF-8');
         $subject   = "CSS Academy for All - Password Reset Code";
-        $body = "Assalam-o-Alaikum {$safe_user},\r\n\r\n"
-              . "Your 6-digit password reset verification code is:\r\n\r\n"
-              . "    {$code}\r\n\r\n"
-              . "This code will expire in 15 minutes and can only be used once.\r\n"
-              . "If you did not request a password reset, please ignore this email.\r\n\r\n"
-              . "Regards,\r\n{$safe_name}\r\n";
+
+        $html_body = "<!DOCTYPE html><html><body style='font-family:Arial,sans-serif;background:#f4f6f8;padding:24px;color:#333;'>"
+            . "<div style='max-width:520px;margin:0 auto;background:#ffffff;border:1px solid #d5dce2;border-top:4px solid #0d5c31;border-radius:6px;padding:24px;'>"
+            . "<h2 style='color:#0d5c31;margin-top:0;'>CSS ACADEMY FOR ALL</h2>"
+            . "<p>Assalam-o-Alaikum <strong>{$safe_user}</strong>,</p>"
+            . "<p>We received a request to reset your CSS Academy portal password. Use the 6-digit verification code below:</p>"
+            . "<div style='text-align:center;margin:22px 0;'>"
+            . "<span style='display:inline-block;background:#0d5c31;color:#ffffff;font-size:28px;font-weight:bold;letter-spacing:6px;padding:12px 24px;border-radius:6px;'>{$safe_code}</span>"
+            . "</div>"
+            . "<p style='font-size:14px;color:#555;'>This code expires in <strong>15 minutes</strong> and can only be used once.</p>"
+            . "<p style='font-size:13px;color:#777;border-top:1px solid #eee;padding-top:12px;margin-top:18px;'>If you did not request a password reset, please ignore this email.</p>"
+            . "</div></body></html>";
 
         $headers = "From: {$safe_name} <{$from_email}>\r\n"
                  . "To: <{$to_email}>\r\n"
                  . "Subject: {$subject}\r\n"
                  . "MIME-Version: 1.0\r\n"
-                 . "Content-Type: text/plain; charset=UTF-8\r\n"
+                 . "Content-Type: text/html; charset=UTF-8\r\n"
                  . "Date: " . date('r') . "\r\n\r\n";
 
-        fwrite($fp, $headers . $body . "\r\n.\r\n");
+        fwrite($fp, $headers . $html_body . "\r\n.\r\n");
         [$ok, $resp] = smtp_expect($fp, [250]);
         if (!$ok) {
             throw new RuntimeException("Email delivery failed: {$resp}");
@@ -164,12 +190,12 @@ function send_reset_code_email(string $to_email, string $username, string $code)
 
         fwrite($fp, "QUIT\r\n");
         fclose($fp);
-        return ['sent' => true, 'mode' => 'smtp', 'error' => ''];
+        return ['sent' => true, 'error' => ''];
     } catch (Throwable $e) {
         if (is_resource($fp)) {
             fclose($fp);
         }
-        return ['sent' => false, 'mode' => 'smtp_error', 'error' => $e->getMessage()];
+        return ['sent' => false, 'error' => $e->getMessage()];
     }
 }
 
@@ -184,7 +210,6 @@ $password_pattern = '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,}$
 
 $error        = "";
 $success      = "";
-$demo_code    = "";
 $step         = isset($_SESSION['reset_email']) ? 2 : 1;
 $active_email = $_SESSION['reset_email'] ?? "";
 
@@ -223,20 +248,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 $ins->bind_param("iss", $user_id, $email, $code_hash);
 
                 if ($ins->execute()) {
+                    $new_reset_id = $conn->insert_id;
                     $ins->close();
                     $mail_result = send_reset_code_email($email, $username, $code);
 
-                    if ($mail_result['mode'] === 'smtp_error') {
-                        $error = "Could not send verification email via SMTP. " . $mail_result['error'];
-                    } else {
+                    if ($mail_result['sent']) {
                         $_SESSION['reset_email'] = $email;
                         $step = 2;
-                        if ($mail_result['sent']) {
-                            $success = "A 6-digit verification code has been sent to " . $email . ". It expires in 15 minutes.";
-                        } else {
-                            $success = "Verification code generated! (Local XAMPP Demo Mode — SMTP is not configured yet.)";
-                            $demo_code = $code;
-                        }
+                        $success = "A 6-digit verification code has been sent to {$email}. Please check your inbox (and Spam folder). The code expires in 15 minutes.";
+                    } else {
+                        // Fail closed: remove unused reset row if email could not be delivered
+                        $del = $conn->prepare("DELETE FROM password_resets WHERE id = ?");
+                        $del->bind_param("i", $new_reset_id);
+                        $del->execute();
+                        $del->close();
+                        $error = $mail_result['error'];
                     }
                 } else {
                     $ins->close();
@@ -359,27 +385,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             font-size: 0.9rem;
             font-weight: bold;
         }
-        .demo-email-box {
-            background: #fff8e1;
-            border: 1px solid #f0c36d;
-            border-left: 4px solid #d4a017;
-            border-radius: 4px;
-            padding: 12px 14px;
-            margin-bottom: 16px;
-            font-size: 0.88rem;
-            color: #5c4200;
-        }
-        .demo-code-pill {
-            display: inline-block;
-            margin-top: 6px;
-            padding: 6px 14px;
-            background: #0d5c31;
-            color: #ffffff;
-            font-size: 1.25rem;
-            font-weight: bold;
-            letter-spacing: 4px;
-            border-radius: 4px;
-        }
         .password-wrap {
             position: relative;
         }
@@ -468,20 +473,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <div class="alert-success"><?php echo htmlspecialchars($success); ?></div>
             <?php endif; ?>
 
-            <?php if ($demo_code !== ""): ?>
-                <div class="demo-email-box">
-                    <strong>Simulated Email to <?php echo htmlspecialchars($active_email); ?>:</strong><br>
-                    Your 6-digit verification code:<br>
-                    <span class="demo-code-pill" id="demoCodeValue"><?php echo htmlspecialchars($demo_code); ?></span>
-                    <div style="margin-top: 6px; font-size: 0.78rem;">
-                        To send real emails via Gmail SMTP, copy <code>includes/smtp_config.example.php</code> to <code>includes/smtp_config.php</code> and set <code>'enabled' =&gt; true</code>.
-                    </div>
-                </div>
-            <?php endif; ?>
-
             <?php if ($step === 1): ?>
                 <p style="font-size: 0.9rem; color: #555; margin-bottom: 10px;">
-                    Enter your registered email address and we will send you a 6-digit verification code to reset your password.
+                    Enter your registered email address and we will email you a 6-digit verification code to reset your password.
                 </p>
 
                 <form method="POST" action="forgot_password.php" id="requestCodeForm">
@@ -507,11 +501,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                            value="<?php echo htmlspecialchars($active_email); ?>"
                            style="background-color: #eef5f0; color: #0d5c31; font-weight: bold;">
 
-                    <label for="code">6-Digit Verification Code</label>
+                    <label for="code">6-Digit Verification Code (Check Your Email)</label>
                     <input type="text" id="code" name="code" required maxlength="6"
                            inputmode="numeric" pattern="\d{6}"
                            title="Enter the 6-digit numeric code sent to your email"
-                           placeholder="e.g., 482910"
+                           placeholder="Enter 6-digit code from email"
                            style="letter-spacing: 3px; font-weight: bold;">
 
                     <label for="new_password">New Password (Strong Pattern Required)</label>
